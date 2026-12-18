@@ -77,6 +77,7 @@ export interface DamageTypeConfiguration {
 
 type DamagePart = {
   formula: string;
+  current?: DamageType;
   types: DamageType[];
 };
 

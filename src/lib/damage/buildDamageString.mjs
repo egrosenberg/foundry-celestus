@@ -4,18 +4,22 @@
 
 /**
  * Generates a roll string from damage parts
- * @param {DamagePart[]} damageParts
- * @param {(DamageType|null)[]?} damageOverrides
- * @returns
+ * @param {{ damageParts: DamagePart[], additionalDamage?: DamagePart[] }} options
+ * @returns {string}
  */
-export function buildDamageString(damageParts, damageOverrides = []) {
+export function buildDamageString(options) {
+  const damageParts = options.damageParts;
+  const additionalDamage = options.additionalDamage ?? [];
+
   let res = "";
 
-  for (const i in damageParts) {
+  const parts = [...damageParts, ...additionalDamage];
+
+  for (const i in parts) {
     if (i !== "0") res += " + ";
 
     const part = damageParts[i];
-    const damageType = damageOverrides[i] ?? part.types[0];
+    const damageType = part.current ?? part.types[0];
 
     res += part.formula.replace(
       /[0-9]*d[0-9]+/gi,

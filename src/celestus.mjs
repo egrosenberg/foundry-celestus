@@ -12,8 +12,10 @@ import CelestusKeeperClassSheet from "./module/applications/sheets/items/keeper-
 import CelestusSubclassSheet from "./module/applications/sheets/items/subclass-sheet.mjs";
 import CelestusHeldItemSheet from "./module/applications/sheets/items/held-item.mjs";
 import HeldItemModel from "./module/data/item/equipment/held-item.mjs";
+import DamagePrompt from "./module/applications/dialogs/damage/damage-prompt.mjs";
 
 globalThis.CELESTUS = CELESTUS;
+globalThis.CELESTUS.api = { applications: { DamagePrompt } };
 
 Hooks.once("init", function () {
   CONFIG.Actor.dataModels = {

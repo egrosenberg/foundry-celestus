@@ -1,0 +1,75 @@
+{{!--
+
+context:
+- config => damageTypes
+- damageParts: { formula: string; types: DamageType[] }[] (DamagePart[])
+__- maybe should map the DamageTypes to contain their metadata
+__- would result in `types: { label: string; key: DamageType }[]`
+
+app should store if its in override mode
+- default behavior is to only display available types in the selects
+- in override mode should show all damage types, as well as a full damage type override
+
+--}}
+
+<div class="vstack gap-md">
+
+  {{!-- Base damage parts --}}
+  <div class="vstack gap-sm">
+    <div class="hstack justify-space-between align-end">
+      <h5>Base damage</h5>
+      <button class="toggle-override toggle-button icon-button {{ifThen overrideMode " active"}}" type="button"
+        title="toggle override mode">
+        <i class="fa-solid fa-wrench"></i>
+      </button>
+    </div>
+    {{#each damageParts}}
+    <div class="hstack gap-xs align-center">
+      <input {{ifThen ../overrideMode "" "disabled" }} name="formulaOverride.{{@index}}" required
+        class="flex-1 update-damage-part" data-key="formula" data-index="{{@index}}" value="{{formula}}">
+      {{!-- <select id="damageOverride.{{@index}}" name="damageOverride.{{@index}}" class="flex-2">
+      </select>
+      <label for="damageOverride.{{@index}}" class="flex-1">
+        {{formula}}
+      </label> --}}
+      <select name="damageOverride.{{@index}}" class="flex-2 update-damage-part" data-key="current"
+        data-index="{{@index}}">
+        {{#if ../overrideMode}}
+        {{selectOptions ../config.damageTypes selected=current labelAttr="label" localize=true}}
+        {{else}}
+        {{selectOptions types selected=current labelAttr="label" valueAttr="key" localize=true}}
+        {{/if}}
+      </select>
+    </div>
+    {{/each}}
+  </div>
+  {{!-- Additional damage parts --}}
+  <div class="vstack gap-sm">
+    <div class="hstack justify-space-between align-end">
+      <h5>Additional damage</h5>
+      <button type="button" class="add-additional-damage icon-button ghost" title="add additional damage">
+        <i class="fa-solid fa-plus"></i>
+      </button>
+    </div>
+    {{log .}}
+    {{#each additionalDamage}}
+    <div class="hstack gap-xs align-center">
+      <input name="additionalDamage.{{@index}}.formula" class="flex-1 update-additional-damage" value="{{formula}}"
+        data-key="formula" data-index="{{@index}}">
+      <select id="additionalDamage.{{@index}}.current" name="additionalDamage.{{@index}}.current" data-key="current"
+        data-index="{{@index}}" class="flex-2 update-additional-damage">
+        {{selectOptions ../config.damageTypes selected=current labelAttr="label" localize=true}}
+      </select>
+      <button type="button" class="remove-additional-damage icon-button destructive" data-index="{{@index}}">
+        <i class="fa-solid fa-trash-can"></i>
+      </button>
+    </div>
+    {{/each}}
+  </div>
+
+
+
+  <button>
+    Submit
+  </button>
+</div>
