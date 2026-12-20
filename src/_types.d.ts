@@ -48,6 +48,7 @@ export type DamageType =
   | "air"
   | "earth"
   | "poison"
+  | "psychic"
   | "radiant"
   | "shadow"
   | "all";

@@ -105,6 +105,10 @@ CELESTUS.damageTypes = {
     label: "CELESTUS.DamagePoison",
     vital: "wd",
   },
+  psychic: {
+    label: "CELESTUS.DamagePsychic",
+    vital: "wd",
+  },
   radiant: {
     label: "CELESTUS.DamageRadiant",
     vital: "wd",

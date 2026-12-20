@@ -14,6 +14,53 @@
   --virtue-color-hp-inactive: #111a11;
 
   --virtue-active-percent: 100%;
+
+  /* light-dtype-bgs */
+  --color-air-light-bg: #f8c4ff;
+  --color-earth-light-bg: #e3b87d;
+  --color-fire-light-bg: #ffa037;
+  --color-physical-light-bg: #ccdadf;
+  --color-piercing-light-bg: #ffacac;
+  --color-poison-light-bg: #d7ff37;
+  --color-psychic-light-bg: #ffcaf2;
+  --color-radiant-light-bg: #ffe737;
+  --color-shadow-light-bg: #bec8f8;
+  --color-water-light-bg: #88d6ff;
+
+  /* dark-dtype-bgs */
+  --color-air-dark-bg: #61009b;
+  --color-earth-dark-bg: #664c28;
+  --color-fire-dark-bg: #800003;
+  --color-physical-dark-bg: #383947;
+  --color-piercing-dark-bg: #6f0026;
+  --color-poison-dark-bg: #2b5500;
+  --color-psychic-dark-bg: #97007c;
+  --color-radiant-dark-bg: #695401;
+  --color-shadow-dark-bg: #16164b;
+  --color-water-dark-bg: #1a49c6;
+
+  /* base dtype bg tokens */
+  --color-air-bg: var(--color-air-light-bg);
+  --color-earth-bg: var(--color-earth-light-bg);
+  --color-fire-bg: var(--color-fire-light-bg);
+  --color-physical-bg: var(--color-physical-light-bg);
+  --color-piercing-bg: var(--color-piercing-light-bg);
+  --color-poison-bg: var(--color-poison-light-bg);
+  --color-psychic-bg: var(--color-psychic-light-bg);
+  --color-radiant-bg: var(--color-radiant-light-bg);
+  --color-shadow-bg: var(--color-shadow-light-bg);
+  --color-water-bg: var(--color-water-light-bg);
+  /* invert dtype bg tokens */
+  --color-air-invert-bg: var(--color-air-dark-bg);
+  --color-earth-invert-bg: var(--color-earth-dark-bg);
+  --color-fire-invert-bg: var(--color-fire-dark-bg);
+  --color-physical-invert-bg: var(--color-physical-dark-bg);
+  --color-piercing-invert-bg: var(--color-piercing-dark-bg);
+  --color-poison-invert-bg: var(--color-poison-dark-bg);
+  --color-psychic-invert-bg: var(--color-psychic-dark-bg);
+  --color-radiant-invert-bg: var(--color-radiant-dark-bg);
+  --color-shadow-invert-bg: var(--color-shadow-dark-bg);
+  --color-water-invert-bg: var(--color-water-dark-bg);
 }
 
 .celestus.sheet .window-content {
@@ -371,6 +418,40 @@
   padding-left: var(--spacing-sm);
   margin-top: 0;
   margin-bottom: 0;
+  border-color: black;
+  box-shadow: none;
+}
+
+/* damage types */
+.celestus .dice-formula.evaluated[data-damage-type="air"] {
+  background-color: var(--color-air-bg);
+}
+.celestus .dice-formula.evaluated[data-damage-type="earth"] {
+  background-color: var(--color-earth-bg);
+}
+.celestus .dice-formula.evaluated[data-damage-type="fire"] {
+  background-color: var(--color-fire-bg);
+}
+.celestus .dice-formula.evaluated[data-damage-type="physical"] {
+  background-color: var(--color-physical-bg);
+}
+.celestus .dice-formula.evaluated[data-damage-type="piercing"] {
+  background-color: var(--color-piercing-bg);
+}
+.celestus .dice-formula.evaluated[data-damage-type="poison"] {
+  background-color: var(--color-poison-bg);
+}
+.celestus .dice-formula.evaluated[data-damage-type="psychic"] {
+  background-color: var(--color-psychic-bg);
+}
+.celestus .dice-formula.evaluated[data-damage-type="radiant"] {
+  background-color: var(--color-radiant-bg);
+}
+.celestus .dice-formula.evaluated[data-damage-type="shadow"] {
+  background-color: var(--color-shadow-bg);
+}
+.celestus .dice-formula.evaluated[data-damage-type="water"] {
+  background-color: var(--color-water-bg);
 }
 
 /**
