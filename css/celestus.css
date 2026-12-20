@@ -343,6 +343,44 @@
 
 /**
  * ===============================================
+ * ROLL
+ * ===============================================
+ */
+
+.celestus .roll-avatar {
+  width: 35px;
+  height: 35px;
+}
+
+.celestus .dice-roll {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.celestus .dice-formula.overview {
+  padding: var(--spacing-xs);
+  border: 1px solid #999;
+  border-radius: 3px;
+  box-shadow: 0 0 2px #fff inset;
+  background: rgba(0, 0, 0, 0.1);
+  font-size: small;
+}
+
+.celestus .dice-formula.evaluated {
+  font-weight: bold;
+  padding-left: var(--spacing-sm);
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+/**
+ * ===============================================
+ * End ROLLS
+ * ===============================================
+ */
+
+/**
+ * ===============================================
  * Misc. formatting recipes
  * ===============================================
  */

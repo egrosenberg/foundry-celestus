@@ -1,4 +1,4 @@
-import { buildDamageString } from "../../../lib/damage/buildDamageString.mjs";
+import { buildDamageString } from "../../../lib/damage/build-damage-string.mjs";
 import attributeField from "./lib/attribute-field.mjs";
 import { resourceField } from "./lib/resource-field.mjs";
 

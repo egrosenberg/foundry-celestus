@@ -13,6 +13,8 @@ import CelestusSubclassSheet from "./module/applications/sheets/items/subclass-s
 import CelestusHeldItemSheet from "./module/applications/sheets/items/held-item.mjs";
 import HeldItemModel from "./module/data/item/equipment/held-item.mjs";
 import DamagePrompt from "./module/applications/dialogs/damage/damage-prompt.mjs";
+import CelestusItem from "./module/documents/item/item.mjs";
+import bindRollDamage from "./module/hooks/message/bind-roll-damage.mjs";
 
 globalThis.CELESTUS = CELESTUS;
 globalThis.CELESTUS.api = { applications: { DamagePrompt } };
@@ -66,7 +68,11 @@ Hooks.once("init", function () {
 
   // Register Actor Document
   CONFIG.Actor.documentClass = CelestusActor;
+  // Register Item Document
+  CONFIG.Item.documentClass = CelestusItem;
 
   // Register handlebars helpers
   registerHbsHelpers();
+
+  bindRollDamage();
 });

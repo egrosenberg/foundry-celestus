@@ -1,5 +1,5 @@
 /**
- * @import { DamagePart, DamageType } from "../../_types"
+ * @import { DamagePart } from "../../_types"
  */
 
 /**
@@ -22,7 +22,7 @@ export function buildDamageString(options) {
     const damageType = part.current ?? part.types[0];
 
     res += part.formula.replace(
-      /[0-9]*d[0-9]+/gi,
+      /[0-9]*d\w+/gi,
       (val) => val + `[${damageType}]`,
     );
   }

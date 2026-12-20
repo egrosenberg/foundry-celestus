@@ -1,3 +1,4 @@
+import rollDamage from "../../../../lib/damage/roll-damage.mjs";
 import BaseEquipmentModel from "./equipment.mjs";
 
 /**
@@ -86,4 +87,21 @@ export default class HeldItemModel extends BaseEquipmentModel {
    * @type {{canOffhand: boolean}}
    */
   tags = this.tags;
+
+  /**
+   * Prompts and rolls dice for this weapon's damage (either primary or secondary)
+   * @param {'primary'|'secondary'} mode type of damage to roll
+   * @returns
+   */
+  async rollDamage(mode = "primary") {
+    if (!this.isWeapon) {
+      return console.warn("Cannot roll damage for a non-weapon item");
+    }
+
+    return rollDamage(
+      mode === "primary"
+        ? this.damageParts.primary
+        : this.damageParts.secondary,
+    );
+  }
 }

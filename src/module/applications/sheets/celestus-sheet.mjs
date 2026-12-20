@@ -7,7 +7,7 @@
  */
 
 import C_CONST from "../../const.mjs";
-import resolvePath from "../../lib/object/resolve-path.mjs";
+import resolvePath from "../../../lib/object/resolve-path.mjs";
 
 const { ux, api } = foundry.applications;
 
@@ -393,8 +393,6 @@ export default class CelestusSheet extends foundry.applications.api.HandlebarsAp
         const noun = ev.currentTarget.dataset.noun ?? "item";
         const requiresConsent = ev.currentTarget.dataset.confirm !== "false";
 
-        console.log(current);
-
         if (!index) {
           return ui.notifications.error("No index provided to remove");
         }
@@ -416,7 +414,6 @@ export default class CelestusSheet extends foundry.applications.api.HandlebarsAp
           }));
         if (consent) {
           current.splice(index, 1);
-          console.log(current);
           return this.document.update({
             [`${name}`]: current,
           });

@@ -1,4 +1,4 @@
-import resolvePath from "../../lib/object/resolve-path.mjs";
+import resolvePath from "../../../lib/object/resolve-path.mjs";
 
 /**
  * @import {ResourceField} from "../../data/actor/_types"

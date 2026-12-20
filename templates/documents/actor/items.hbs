@@ -2,6 +2,7 @@
   <div class="vstack gap-sm">
     {{#each items}}
     <div class="hstack gap-md justify-space-between item-edit" data-document-uuid="{{this.uuid}}">
+      <img width="25px" height="25px" src="{{this.img}}" class="item-icon" />
       <div>{{this.name}}</div>
       <div>{{localize (concat "TYPES.Item." this.type)}}</div>
       <button class="toggle-button small equip-item {{ifThen this.system.equipped " active" "" }}" type="button"

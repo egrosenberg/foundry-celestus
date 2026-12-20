@@ -51,7 +51,6 @@ app should store if its in override mode
         <i class="fa-solid fa-plus"></i>
       </button>
     </div>
-    {{log .}}
     {{#each additionalDamage}}
     <div class="hstack gap-xs align-center">
       <input name="additionalDamage.{{@index}}.formula" class="flex-1 update-additional-damage" value="{{formula}}"

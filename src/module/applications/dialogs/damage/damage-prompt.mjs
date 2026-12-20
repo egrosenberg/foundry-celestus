@@ -1,6 +1,5 @@
-import { buildDamageString } from "../../../../lib/damage/buildDamageString.mjs";
-import systemPath from "../../../../lib/systemPath.mjs";
 import C_CONST from "../../../const.mjs";
+import systemPath from "../../../../lib/system-path.mjs";
 
 /**
  * @import { DamageType, DamagePart} "../../../../_types"
@@ -111,7 +110,6 @@ export default class DamagePrompt extends api.HandlebarsApplicationMixin(
       el.addEventListener("change", (ev) => {
         const key = ev.currentTarget.dataset.key;
         const index = ev.currentTarget.dataset.index;
-        console.log("changing", { [key]: ev.currentTarget.value });
         this._updateAdditionalDamage(index, { [key]: ev.currentTarget.value });
       }),
     );
@@ -125,7 +123,6 @@ export default class DamagePrompt extends api.HandlebarsApplicationMixin(
       el.addEventListener("change", (ev) => {
         const key = ev.currentTarget.dataset.key;
         const index = ev.currentTarget.dataset.index;
-        console.log("changing", { [key]: ev.currentTarget.value });
         this._updateDamagePart(index, { [key]: ev.currentTarget.value });
       }),
     );
@@ -163,8 +160,7 @@ export default class DamagePrompt extends api.HandlebarsApplicationMixin(
         onSubmit: resolve,
       }),
     );
-    const formula = buildDamageString(parts);
-    await new foundry.dice.Roll(formula).toMessage();
+    return parts;
   }
 
   /**
@@ -174,7 +170,7 @@ export default class DamagePrompt extends api.HandlebarsApplicationMixin(
    *    onSubmit: (overrides: DamageType[]) => unknown,
    * }} options
    */
-  async promptWithOptions(options) {
+  promptWithOptions(options) {
     this.damageParts =
       options?.damageParts?.map((part) => ({
         ...part,
@@ -202,7 +198,6 @@ export default class DamagePrompt extends api.HandlebarsApplicationMixin(
    * @param {{formula?: string, current?: DamageType}} payload
    */
   _updateAdditionalDamage(index, payload) {
-    console.log(index, this.additionalDamage[index]);
     if (!this.additionalDamage[index]) return;
     this.additionalDamage[index] = {
       ...this.additionalDamage[index],
@@ -215,7 +210,6 @@ export default class DamagePrompt extends api.HandlebarsApplicationMixin(
    * @param {{formula?: string, current?: DamageType}} payload
    */
   _updateDamagePart(index, payload) {
-    console.log(index, this.damageParts[index]);
     if (!this.damageParts[index]) return;
     this.damageParts[index] = {
       ...this.damageParts[index],

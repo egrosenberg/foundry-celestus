@@ -1,6 +1,5 @@
-import systemPath from "../../../../lib/systemPath.mjs";
-import resolvePath from "../../../lib/object/resolve-path.mjs";
-
+import resolvePath from "../../../../lib/object/resolve-path.mjs";
+import systemPath from "../../../../lib/system-path.mjs";
 import CelestusSheet from "../celestus-sheet.mjs";
 
 /**

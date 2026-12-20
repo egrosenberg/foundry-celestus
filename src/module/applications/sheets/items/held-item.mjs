@@ -1,4 +1,4 @@
-import systemPath from "../../../../lib/systemPath.mjs";
+import systemPath from "../../../../lib/system-path.mjs";
 import CelestusEquipmentSheet from "./equipment-sheet.mjs";
 
 export default class CelestusHeldItemSheet extends CelestusEquipmentSheet {

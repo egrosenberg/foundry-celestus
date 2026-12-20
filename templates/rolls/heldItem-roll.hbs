@@ -1,0 +1,35 @@
+<div class="celestus roll-message">
+  <div class="vstack gap-sm">
+    <div class="hstack gap-sm">
+      <img class="roll-avatar" src="{{item.img}}" title="{{item.name}}" />
+      <div class="vstack">
+        {{!-- Name --}}
+        <strong>{{item.name}}</strong>
+        {{!-- Type of item --}}
+        <p class="font-size-sm">
+          {{#if system.isWeapon}}
+          {{toSentenceCase (toWord system.hands)}}-handed weapon
+          {{else}}
+          Offhand
+          {{/if}}
+        </p>
+      </div>
+    </div>
+    <div class="roll-description">
+      {{{system.description}}}
+    </div>
+    {{#if system.isWeapon}}
+
+    <div class="vstack gap-sm">
+      <button class="roll-damage" data-item-uuid="{{item.uuid}}" data-damage-mode="primary">
+        Roll {{ifThen system.damageParts.secondary.length "primary" ""}} damage
+      </button>
+      {{#if system.damageParts.secondary.length}}
+      <button class="roll-damage" data-item-uuid="{{item.uuid}}" data-damage-mode="secondary">
+        Roll secondary damage
+      </button>
+      {{/if}}
+    </div>
+    {{/if}}
+  </div>
+</div>

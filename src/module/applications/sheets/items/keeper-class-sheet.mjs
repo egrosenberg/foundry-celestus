@@ -1,4 +1,4 @@
-import systemPath from "../../../../lib/systemPath.mjs";
+import systemPath from "../../../../lib/system-path.mjs";
 import CelestusEquipmentSheet from "./equipment-sheet.mjs";
 
 /**

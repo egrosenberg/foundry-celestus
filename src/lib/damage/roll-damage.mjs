@@ -1,0 +1,94 @@
+import DamagePrompt from "../../module/applications/dialogs/damage/damage-prompt.mjs";
+import systemPath from "../system-path.mjs";
+
+const { renderTemplate } = foundry.applications.handlebars;
+
+/**
+ * @import { Roll } from "@client/dice/_module.mjs";
+ */
+
+/**
+ * Helper function to resolve damage part's current type
+ * @param {import("../../_types").DamagePart} part
+ */
+function damageType(part) {
+  return part.current ?? part.types[0];
+}
+
+/**
+ *
+ * @param {import("../../_types").DamagePart[]} damageParts
+ * @param {{prompt?: boolean}} options (prompt defaults to true)
+ */
+export default async function rollDamage(damageParts, options) {
+  /** @type {import("../../_types").DamageType[]} */
+  if (options?.prompt !== false) {
+    const damageInfo = await DamagePrompt.promptDamageParts(damageParts);
+    damageParts = [...damageInfo.damageParts, ...damageInfo.additionalDamage];
+  }
+
+  // Merge all damage types
+  /** @type {Map<import("../../_types").DamageType, import("../../_types").DamagePart[]} */
+  const partsByType = new Map();
+  for (const part of damageParts) {
+    const existing = partsByType.get(damageType(part));
+    if (existing) {
+      existing.push(part.formula);
+    } else {
+      partsByType.set(damageType(part), [part.formula]);
+    }
+  }
+
+  // Create rolls and evaluate rolls for each damage type
+  /** @type {Roll} */
+  const rolls = [];
+  for (const [damageType, formulas] of partsByType.entries()) {
+    const partString = formulas.reduce(
+      (res, curr, index) =>
+        index === 0 ? `${res}${curr}` : `${res} + ${curr}`,
+      "",
+    );
+
+    const localizedType = CELESTUS.damageTypes[damageType]?.label
+      ? _loc(CELESTUS.damageTypes[damageType]?.label)
+      : damageType;
+
+    // still want to assign damage type to rolls for integrations like dice so nice
+    const stringWithRollTypes = partString.replace(
+      /[0-9]*d\w+/g,
+      (val) => val + `[${localizedType}]`,
+    );
+    const roll = await new Roll(stringWithRollTypes).evaluate();
+    const parts = roll.dice.map((d) => d.getTooltipData());
+    const tooltip = await renderTemplate("templates/dice/tooltip.hbs", {
+      parts,
+    });
+    rolls.push({
+      roll,
+      type: damageType,
+      typeLabel: localizedType,
+      tooltip,
+    });
+  }
+
+  const total = rolls.reduce((res, r) => res + r.roll._total, 0);
+  const context = {
+    rolls: rolls,
+    total,
+    totalFormula: rolls.map((roll) => roll.roll.formula).join(" + "),
+  };
+
+  try {
+    const content = await renderTemplate(
+      systemPath("templates/rolls/damage/damage-breakdown.hbs"),
+      context,
+    );
+
+    return ChatMessage.create({
+      rolls: rolls.map((roll) => roll.roll),
+      content,
+    });
+  } catch (err) {
+    console.error(err);
+  }
+}
