@@ -121,6 +121,21 @@ CELESTUS.damageTypes = {
     label: "CELESTUS.DamageWater",
     vital: "wd",
   },
+  "restore-gd": {
+    label: "CELESTUS.DamageRestoreGd",
+    vital: "gd",
+    healing: true,
+  },
+  "restore-hp": {
+    label: "CELESTUS.DamageRestoreHp",
+    vital: "hp",
+    healing: true,
+  },
+  "restore-wd": {
+    label: "CELESTUS.DamageRestoreWd",
+    vital: "wd",
+    healing: true,
+  },
 };
 
 /**

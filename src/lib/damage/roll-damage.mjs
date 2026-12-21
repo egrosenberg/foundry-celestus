@@ -39,6 +39,8 @@ export default async function rollDamage(damageParts, options) {
     }
   }
 
+  const allDiceParts = [];
+
   // Create rolls and evaluate rolls for each damage type
   /** @type {Roll} */
   const rolls = [];
@@ -48,6 +50,8 @@ export default async function rollDamage(damageParts, options) {
         index === 0 ? `${res}${curr}` : `${res} + ${curr}`,
       "",
     );
+
+    const typeMeta = CELESTUS.damageTypes[damageType];
 
     const localizedType = CELESTUS.damageTypes[damageType]?.label
       ? _loc(CELESTUS.damageTypes[damageType]?.label)
@@ -60,6 +64,7 @@ export default async function rollDamage(damageParts, options) {
     );
     const roll = await new Roll(stringWithRollTypes).evaluate();
     const parts = roll.dice.map((d) => d.getTooltipData());
+    allDiceParts.push(...parts);
     const tooltip = await renderTemplate("templates/dice/tooltip.hbs", {
       parts,
     });
@@ -67,15 +72,21 @@ export default async function rollDamage(damageParts, options) {
       roll,
       type: damageType,
       typeLabel: localizedType,
+      typeMeta,
       tooltip,
     });
   }
+
+  const tooltip = await renderTemplate("templates/dice/tooltip.hbs", {
+    parts: allDiceParts,
+  });
 
   const total = rolls.reduce((res, r) => res + r.roll._total, 0);
   const context = {
     rolls: rolls,
     total,
     totalFormula: rolls.map((roll) => roll.roll.formula).join(" + "),
+    tooltip,
   };
 
   try {

@@ -51,6 +51,9 @@ export type DamageType =
   | "psychic"
   | "radiant"
   | "shadow"
+  | "restore-gd"
+  | "restore-hp"
+  | "restore-wd"
   | "all";
 
 export interface DamageTypeConfiguration {
@@ -74,6 +77,10 @@ export interface DamageTypeConfiguration {
    * An SVG that represents the ability
    */
   icon?: string;
+  /**
+   * If damage type should heal targeted vital
+   */
+  healing?: boolean;
 }
 
 type DamagePart = {

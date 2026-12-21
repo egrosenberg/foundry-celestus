@@ -8,7 +8,7 @@
       <tag>
         {{#each system.damageParts.primary}}
         {{#with @index}} {{ifThen (eq . 0) "" " + "}} {{/with}}
-        {{formula}} {{types.[0]}}
+        {{formula}} {{localize (concat "CELESTUS.Damage." types.[0])}}
         {{/each}}
       </tag>
       {{/if}}

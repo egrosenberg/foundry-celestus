@@ -1,16 +1,21 @@
 {{!-- Context: { rolls: { roll: Roll; type: DamageType }; } --}}
 <div class="celestus">
   <div class="vstack gap-sm">
-    <div class="dice-formula overview">
-      {{totalFormula}}
+    <div class="vstack dice-roll" data-action="expandRoll">
+      <div class="dice-result">
+        <div class="dice-formula overview">
+          {{totalFormula}}
+        </div>
+        {{{tooltip}}}
+      </div>
     </div>
 
     <div class="vstack gap-xs">
       {{#each rolls}}
       <div class="vstack dice-roll" data-action="expandRoll">
         <div class="dice-result">
-          <div class="hstack gap-sm dice-formula evaluated" data-damage-type="{{this.type}}">
-            {{this.roll._total}} {{this.typeLabel}} damage
+          <div class="hstack gap-xs dice-formula evaluated" data-damage-type="{{this.type}}">
+            {{this.roll._total}} {{this.typeLabel}} {{ifThen this.typeMeta.healing "" "damage"}}
           </div>
           {{{tooltip}}}
         </div>

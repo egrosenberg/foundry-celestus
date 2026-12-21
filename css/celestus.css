@@ -26,6 +26,9 @@
   --color-radiant-light-bg: #ffe737;
   --color-shadow-light-bg: #bec8f8;
   --color-water-light-bg: #88d6ff;
+  --color-restore-gd-light-bg: #d6c2b4;
+  --color-restore-hp-light-bg: #8aff91;
+  --color-restore-wd-light-bg: #97f2de;
 
   /* dark-dtype-bgs */
   --color-air-dark-bg: #61009b;
@@ -38,6 +41,9 @@
   --color-radiant-dark-bg: #695401;
   --color-shadow-dark-bg: #16164b;
   --color-water-dark-bg: #1a49c6;
+  --color-restore-gd-dark-bg: #503f32;
+  --color-restore-hp-dark-bg: #0e7420;
+  --color-restore-wd-dark-bg: #16656b;
 
   /* base dtype bg tokens */
   --color-air-bg: var(--color-air-light-bg);
@@ -50,6 +56,9 @@
   --color-radiant-bg: var(--color-radiant-light-bg);
   --color-shadow-bg: var(--color-shadow-light-bg);
   --color-water-bg: var(--color-water-light-bg);
+  --color-restore-gd-bg: var(--color-restore-gd-light-bg);
+  --color-restore-hp-bg: var(--color-restore-hp-light-bg);
+  --color-restore-wd-bg: var(--color-restore-wd-light-bg);
   /* invert dtype bg tokens */
   --color-air-invert-bg: var(--color-air-dark-bg);
   --color-earth-invert-bg: var(--color-earth-dark-bg);
@@ -61,6 +70,9 @@
   --color-radiant-invert-bg: var(--color-radiant-dark-bg);
   --color-shadow-invert-bg: var(--color-shadow-dark-bg);
   --color-water-invert-bg: var(--color-water-dark-bg);
+  --color-restore-gd-invert-bg: var(--color-restore-gd-dark-bg);
+  --color-restore-hp-invert-bg: var(--color-restore-hp-dark-bg);
+  --color-restore-wd-invert-bg: var(--color-restore-wd-dark-bg);
 }
 
 .celestus.sheet .window-content {
@@ -390,6 +402,58 @@
 
 /**
  * ===============================================
+ * Begin DAMAGE TYPES
+ * ===============================================
+ */
+
+[data-damage-type="air"] {
+  --damage-type-icon-url: url(/systems/celestus-2/assets/svg/damage-air.svg);
+}
+[data-damage-type="earth"] {
+  --damage-type-icon-url: url(/systems/celestus-2/assets/svg/damage-earth.svg);
+}
+[data-damage-type="fire"] {
+  --damage-type-icon-url: url(/systems/celestus-2/assets/svg/damage-fire.svg);
+}
+[data-damage-type="physical"] {
+  --damage-type-icon-url: url(/systems/celestus-2/assets/svg/damage-physical.svg);
+}
+[data-damage-type="piercing"] {
+  --damage-type-icon-url: url(/systems/celestus-2/assets/svg/damage-piercing.svg);
+}
+[data-damage-type="poison"] {
+  --damage-type-icon-url: url(/systems/celestus-2/assets/svg/damage-poison.svg);
+}
+[data-damage-type="psychic"] {
+  --damage-type-icon-url: url(/systems/celestus-2/assets/svg/damage-psychic.svg);
+}
+[data-damage-type="radiant"] {
+  --damage-type-icon-url: url(/systems/celestus-2/assets/svg/damage-radiant.svg);
+}
+[data-damage-type="shadow"] {
+  --damage-type-icon-url: url(/systems/celestus-2/assets/svg/damage-shadow.svg);
+}
+[data-damage-type="water"] {
+  --damage-type-icon-url: url(/systems/celestus-2/assets/svg/damage-water.svg);
+}
+[data-damage-type="restore-gd"] {
+  --damage-type-icon-url: url(/systems/celestus-2/assets/svg/damage-restore-gd.svg);
+}
+[data-damage-type="restore-hp"] {
+  --damage-type-icon-url: url(/systems/celestus-2/assets/svg/damage-restore-hp.svg);
+}
+[data-damage-type="restore-wd"] {
+  --damage-type-icon-url: url(/systems/celestus-2/assets/svg/damage-restore-wd.svg);
+}
+
+/**
+ * ===============================================
+ * End DAMAGE TYPES
+ * ===============================================
+ */
+
+/**
+ * ===============================================
  * ROLL
  * ===============================================
  */
@@ -411,6 +475,21 @@
   box-shadow: 0 0 2px #fff inset;
   background: rgba(0, 0, 0, 0.1);
   font-size: small;
+  line-height: unset;
+}
+
+/* Damage indicator icon */
+.celestus .dice-formula.evaluated::before {
+  -webkit-mask-image: var(--damage-type-icon-url);
+  mask-image: var(--damage-type-icon-url);
+  height: 1em;
+  width: 1em;
+  content: "";
+  align-self: center;
+  background-color: currentColor;
+  mask-position: center;
+  mask-size: cover;
+  font-size: 1.25rem;
 }
 
 .celestus .dice-formula.evaluated {
@@ -452,6 +531,15 @@
 }
 .celestus .dice-formula.evaluated[data-damage-type="water"] {
   background-color: var(--color-water-bg);
+}
+.celestus .dice-formula.evaluated[data-damage-type="restore-gd"] {
+  background-color: var(--color-restore-gd-bg);
+}
+.celestus .dice-formula.evaluated[data-damage-type="restore-hp"] {
+  background-color: var(--color-restore-hp-bg);
+}
+.celestus .dice-formula.evaluated[data-damage-type="restore-wd"] {
+  background-color: var(--color-restore-wd-bg);
 }
 
 /**

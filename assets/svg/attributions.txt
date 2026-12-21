@@ -1,0 +1,16 @@
+The following icons were created by Lorc for game-icons.net
+(license: https://creativecommons.org/licenses/by/3.0/)
+
+damage-air.svg: https://game-icons.net/1x1/lorc/lightning-helix.html
+damage-earth.svg: https://game-icons.net/1x1/lorc/rock.html
+damage-fire.svg: https://game-icons.net/1x1/sbed/flamer.html
+damage-physical: https://game-icons.net/1x1/lorc/spinning-sword.html
+damage-piercing: https://game-icons.net/1x1/lorc/bloody-stash.html
+damage-poison: https://game-icons.net/1x1/lorc/chemical-bolt.html
+damage-psychic: https://game-icons.net/1x1/lorc/croissants-pupil.html
+damage-radiant: https://game-icons.net/1x1/lorc/sundial.html
+damage-shadow: https://game-icons.net/1x1/lorc/double-ringed-orb.html
+damage-water: https://game-icons.net/1x1/lorc/drop.html
+damage-restore-gd: https://game-icons.net/1x1/lorc/edged-shield.html
+damage-restore-hp: https://game-icons.net/1x1/delapouite/nested-hearts.html
+damage-restore-wd: https://game-icons.net/1x1/lorc/magic-shield.html

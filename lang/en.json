@@ -38,6 +38,9 @@
     "DamageRadiant": "Radiant",
     "DamageShadow": "Shadow",
     "DamageWater": "Water",
+    "DamageRestoreGd": "Guard",
+    "DamageRestoreHp": "Health",
+    "DamageRestoreWd": "Ward",
     "DamageUniversal": "Universal",
 
     "Damage.air": "Air",
@@ -50,6 +53,9 @@
     "Damage.radiant": "Radiant",
     "Damage.shadow": "Shadow",
     "Damage.water": "Water",
+    "Damage.restore-gd": "Guard",
+    "Damage.restore-hp": "Health",
+    "Damage.restore-wd": "Ward",
     "Damage.all": "Universal",
 
     "DamageModResist": "Resistance",
