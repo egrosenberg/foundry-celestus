@@ -181,6 +181,15 @@ export default class CelestusActorSheet extends CelestusSheet {
         item?.sheet.render(true);
       });
     }
+    // Roll items on icon click
+    const itemIcons = this.element.querySelectorAll(".item-icon");
+    for (const icon of itemIcons) {
+      icon.addEventListener("click", (event) => {
+        event.stopPropagation();
+        const item = getDocument(event.currentTarget);
+        item?.roll();
+      });
+    }
     // Delete items
     const itemDeletes = this.element.querySelectorAll(".remove-item");
     for (const control of itemDeletes) {

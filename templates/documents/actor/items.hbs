@@ -1,19 +1,45 @@
 <section class="tab items {{tabs.items.cssClass}}" data-group="primary" data-tab="items">
-  <div class="vstack gap-sm">
-    {{#each items}}
-    <div class="hstack gap-md justify-space-between item-edit" data-document-uuid="{{this.uuid}}">
-      <img width="25px" height="25px" src="{{this.img}}" class="item-icon" />
-      <div>{{this.name}}</div>
-      <div>{{localize (concat "TYPES.Item." this.type)}}</div>
-      <button class="toggle-button small equip-item {{ifThen this.system.equipped " active" "" }}" type="button"
-        data-document-id="{{this.id}}">
-        <i class="fa-solid fa-shield"></i>
-      </button>
-      <button class="icon-button small destructive remove-item" type="button" data-index="{{@index}}"
-        data-document-uuid="{{this.uuid}}">
-        <i class="fa-solid fa-trash-can"></i>
-      </button>
-    </div>
-    {{/each}}
-  </div>
+  <table>
+    <thead>
+      <tr>
+        <th>
+          Item
+        </th>
+        <th>
+          Type
+        </th>
+        <th class="w-0">
+          {{!-- Controls --}}
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each items}}
+      <tr class="item-row item-edit" data-document-uuid="{{this.uuid}}">
+        {{!-- Item name and icon --}}
+        <td class="hstack gap-sm">
+          <div class="item-icon">
+            <img src="{{this.img}}" class="item-icon-content" />
+          </div>
+          <div>{{this.name}}</div>
+        </td>
+        {{!-- Item type --}}
+        <td>
+          <div>{{localize (concat "TYPES.Item." this.type)}}</div>
+        </td>
+        {{!-- Item controls --}}
+        <td class="hstack gap-sm align-center" style="width: min-content;">
+          <button class="toggle-button small equip-item {{ifThen this.system.equipped " active" "" }}" type="button"
+            data-document-id="{{this.id}}">
+            <i class="fa-solid fa-shield"></i>
+          </button>
+          <button class="icon-button small destructive remove-item" type="button" data-index="{{@index}}"
+            data-document-uuid="{{this.uuid}}">
+            <i class="fa-solid fa-trash-can"></i>
+          </button>
+        </td>
+      </tr>
+      {{/each}}
+    </tbody>
+  </table>
 </section>

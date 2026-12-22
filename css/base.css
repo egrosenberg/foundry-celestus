@@ -318,6 +318,9 @@ sc {
 .w-25 {
   width: 25%;
 }
+.w-0 {
+  width: 0px;
+}
 .h-full {
   height: 100%;
 }
@@ -329,6 +332,9 @@ sc {
 }
 .h-25 {
   height: 25%;
+}
+.h-0 {
+  height: 0px;
 }
 
 /* Font sizes */

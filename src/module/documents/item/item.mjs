@@ -1,5 +1,7 @@
 import systemPath from "../../../lib/system-path.mjs";
 
+const TextEditor = foundry.applications.ux.TextEditor.implementation;
+
 export default class CelestusItem extends foundry.documents.Item {
   async roll() {
     const path = systemPath(`templates/rolls/${this.type}-roll.hbs`);
@@ -40,7 +42,10 @@ export default class CelestusItem extends foundry.documents.Item {
     };
 
     await ChatMessage.create(
-      ChatMessage.applyRollMode(chatMessageData, "roll"),
+      ChatMessage.applyMode(
+        chatMessageData,
+        game.settings.get("core", "messageMode"),
+      ),
     );
   }
 

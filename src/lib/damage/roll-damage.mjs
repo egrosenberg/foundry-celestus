@@ -95,10 +95,17 @@ export default async function rollDamage(damageParts, options) {
       context,
     );
 
-    return ChatMessage.create({
+    const chatMessageData = {
       rolls: rolls.map((roll) => roll.roll),
       content,
-    });
+    };
+
+    return ChatMessage.create(
+      ChatMessage.applyMode(
+        chatMessageData,
+        game.settings.get("core", "messageMode"),
+      ),
+    );
   } catch (err) {
     console.error(err);
   }

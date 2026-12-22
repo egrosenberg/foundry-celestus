@@ -25,7 +25,6 @@ export default defineConfig([
         fromUuid: `readonly`,
         fromUuidSync: `readonly`,
         getDocumentClass: "readonly",
-        TextEditor: "readonly",
         Roll: "readonly",
 
         // v14 Additions:
