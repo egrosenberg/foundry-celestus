@@ -104,3 +104,14 @@ export interface AffinityConfiguration {
    */
   palette: string;
 }
+
+//=============================================
+
+export type DamageRollOptions = {
+  // Should the fn prompt the user for customizations before finalizing the roll
+  // (default true)
+  prompt?: boolean;
+
+  // Roll mode to send message in (default to current user setting)
+  messageMode?: string;
+};

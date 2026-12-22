@@ -1,10 +1,16 @@
+import rollDamage from "../../../lib/damage/roll-damage.mjs";
 import resolvePath from "../../../lib/object/resolve-path.mjs";
+
+/** @import BaseActorModel from "../../data/actor/base-actor.mjs"; */
 
 /**
  * @import {ResourceField} from "../../data/actor/_types"
  */
 
 export default class CelestusActor extends foundry.documents.Actor {
+  /** @type {BaseActorModel} */
+  system = this.system;
+
   /**
    * Sets the correct offset for a resource when
    * it is passed into _preUpdate
@@ -188,5 +194,13 @@ export default class CelestusActor extends foundry.documents.Actor {
         system: { equipped: true, equippedHand: options.hand },
       });
     }
+  }
+
+  /**
+   * Prompts and rolls damage for actor's current weapons
+   * @param {import("../../../_types").DamageRollOptions} options
+   */
+  async rollWeaponDamage(options) {
+    return rollDamage(this.system.weaponDamage, options);
   }
 }

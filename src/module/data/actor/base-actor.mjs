@@ -204,7 +204,7 @@ export default class BaseActorModel extends foundry.abstract.TypeDataModel {
     return [
       { item: hand1, isSecondHand: hand1?.system.equippedHand !== 1 },
       ...(hand2
-        ? [{ item: hand2, isSecondHand: hand2.system.equippedHand !== 2 }]
+        ? [{ item: hand2, isSecondHand: hand2.system.equippedHand !== 1 }]
         : []),
     ];
   }

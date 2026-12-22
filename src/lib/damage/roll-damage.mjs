@@ -18,7 +18,7 @@ function damageType(part) {
 /**
  *
  * @param {import("../../_types").DamagePart[]} damageParts
- * @param {{prompt?: boolean}} options (prompt defaults to true)
+ * @param {import("../../_types").DamageRollOptions} options
  */
 export default async function rollDamage(damageParts, options) {
   /** @type {import("../../_types").DamageType[]} */
