@@ -18,9 +18,7 @@ export default class SubclassModel extends BaseEquipmentModel {
     return schema;
   }
 
-  /**
-   * @type {string}
-   */
+  /** @type {string} */
   title = this.title;
 
   /**
@@ -29,8 +27,6 @@ export default class SubclassModel extends BaseEquipmentModel {
    */
   classKey = this.classKey;
 
-  /**
-   * @type {Affinity}
-   */
+  /** @type {Affinity} */
   affinity = this.affinity;
 }

@@ -56,48 +56,26 @@ export default class BaseEquipmentModel extends foundry.abstract.TypeDataModel {
     };
   }
 
-  /**
-   * @type {true}
-   */
+  /** @type {true} */
   static isEquipment = true;
-  /**
-   * @type {string}
-   */
+  /** @type {string} */
   description = this.description;
-  /**
-   * @type {boolean}
-   */
+  /** @type {boolean} */
   equipped = this.equipped;
-  /**
-   * @type {Record<DamageType, DamageModifier>}
-   */
+  /** @type {Record<DamageType, DamageModifier>} */
   damageResist = this.damageResist;
-  /**
-   * @type {Record<DamageType, DamageModifier>}
-   */
+  /** @type {Record<DamageType, DamageModifier>} */
   damageBonus = this.damageBonus;
-  /**
-   * @type {number}
-   */
+  /** @type {number} */
   armor = this.armor;
-  /**
-   * @type {number}
-   */
+  /** @type {number} */
   gd = this.gd;
-  /**
-   * @type {number}
-   */
+  /** @type {number} */
   wd = this.wd;
-  /**
-   * @type {string[]}
-   */
+  /** @type {string[]} */
   skills = this.skills;
-  /**
-   * @type {string[]}
-   */
+  /** @type {string[]} */
   canAlways = this.canAlways;
-  /**
-   * @type {string[]}
-   */
+  /** @type {string[]} */
   abilities = this.abilities;
 }

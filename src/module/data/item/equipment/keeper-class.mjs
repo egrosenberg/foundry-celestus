@@ -24,9 +24,7 @@ export default class KeeperClassModel extends BaseEquipmentModel {
     return schema;
   }
 
-  /**
-   * @type {string}
-   */
+  /** @type {string} */
   title = this.title;
 
   /**
@@ -35,13 +33,9 @@ export default class KeeperClassModel extends BaseEquipmentModel {
    */
   slug = this.slug;
 
-  /**
-   * @type {Virtue}
-   */
+  /** @type {Virtue} */
   primaryVirtue = this.primaryVirtue;
 
-  /**
-   * @type {Record<Vital, string>}
-   */
+  /** @type {Record<Vital, string>} */
   vitalFormulas = this.vitalFormulas;
 }

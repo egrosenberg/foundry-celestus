@@ -60,19 +60,13 @@ export default class HeldItemModel extends BaseEquipmentModel {
     return this.isWeapon ? 1 : 2;
   }
 
-  /**
-   * @type {number}
-   */
+  /** @type {number} */
   hands = this.hands;
 
-  /**
-   * @type {number}
-   */
+  /** @type {number} */
   equippedHand = this.equippedHand;
 
-  /**
-   * @type {boolean}
-   */
+  /** @type {boolean} */
   isWeapon = this.isWeapon;
 
   /**
@@ -83,9 +77,7 @@ export default class HeldItemModel extends BaseEquipmentModel {
    */
   damageParts = this.damageParts;
 
-  /**
-   * @type {{canOffhand: boolean}}
-   */
+  /** @type {{canOffhand: boolean}} */
   tags = this.tags;
 
   /**

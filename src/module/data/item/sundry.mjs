@@ -11,8 +11,6 @@ export default class SundryModel extends foundry.abstract.TypeDataModel {
     };
   }
 
-  /**
-   * @type {string}
-   */
+  /** @type {string} */
   description = this.description;
 }

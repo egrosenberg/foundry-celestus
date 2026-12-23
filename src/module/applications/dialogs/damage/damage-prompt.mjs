@@ -53,21 +53,13 @@ export default class DamagePrompt extends api.HandlebarsApplicationMixin(
     },
   };
 
-  /**
-   * @type {DamagePart[]}
-   */
+  /** @type {DamagePart[]} */
   damageParts = [];
-  /**
-   * @type {{ formula: string, current: DamageType }[]}
-   */
+  /** @type {{ formula: string, current: DamageType }[]} */
   additionalDamage = [];
-  /**
-   * @type {({additionalDamage: DamagePart[], damageParts: DamagePart[] }) => unknown}
-   */
+  /** @type {({additionalDamage: DamagePart[], damageParts: DamagePart[] }) => unknown} */
   onSubmit = () => {};
-  /**
-   * @type {boolean}
-   */
+  /** @type {boolean} */
   overrideMode = false;
 
   /**

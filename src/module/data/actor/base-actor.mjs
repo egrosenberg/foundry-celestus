@@ -71,17 +71,11 @@ export default class BaseActorModel extends foundry.abstract.TypeDataModel {
     };
   }
 
-  /**
-   * @type {string}
-   */
+  /** @type {string} */
   biography = this.biography;
-  /**
-   * @type {ActorResources}
-   */
+  /** @type {ActorResources} */
   resources = this.resources;
-  /**
-   * @type {ActorAttributes}
-   */
+  /** @type {ActorAttributes} */
   attributes = this.attributes;
 
   /**
@@ -182,9 +176,7 @@ export default class BaseActorModel extends foundry.abstract.TypeDataModel {
     this.attributes.abilities.value = abilities;
   }
 
-  /**
-   * @type {{item: import("@common/documents/_types.mjs").ItemData & {system: HeldItemModel}, isSecondHand: boolean}[]}
-   */
+  /** @type {{item: import("@common/documents/_types.mjs").ItemData & {system: HeldItemModel}, isSecondHand: boolean}[]} */
   get hands() {
     const hand1 =
       this.parent.items.find(
@@ -209,9 +201,7 @@ export default class BaseActorModel extends foundry.abstract.TypeDataModel {
     ];
   }
 
-  /**
-   * @type {DamagePart[]}
-   */
+  /** @type {DamagePart[]} */
   get weaponDamage() {
     const hands = this.hands;
     let res = [];
