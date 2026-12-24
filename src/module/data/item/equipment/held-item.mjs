@@ -1,20 +1,12 @@
 import rollDamage from "../../../../lib/damage/roll-damage.mjs";
+import { DamagePartsSchema } from "../lib/damage-parts-schema.mjs";
 import BaseEquipmentModel from "./equipment.mjs";
 
 /**
  * @import { DamagePart } from "../../../../_types"
  */
 
-const { NumberField, BooleanField, SchemaField, ArrayField, StringField } =
-  foundry.data.fields;
-
-const DamagePartsSchema = () =>
-  new ArrayField(
-    new SchemaField({
-      formula: new StringField(),
-      types: new ArrayField(new StringField({ initial: "physical" })),
-    }),
-  );
+const { NumberField, BooleanField, SchemaField } = foundry.data.fields;
 
 export default class HeldItemModel extends BaseEquipmentModel {
   /** @inheritdoc */
