@@ -1,4 +1,10 @@
+import rollDamage from "../../../lib/damage/roll-damage.mjs";
 import { DamagePartsSchema } from "./lib/damage-parts-schema.mjs";
+
+/**
+ * @import CelestusActor from "../../documents/actor/actor.mjs";
+ * @import ChatMessage from "@client/documents/chat-message.mjs";
+ */
 
 const {
   HTMLField,
@@ -23,9 +29,10 @@ export default class SkillModel extends foundry.abstract.TypeDataModel {
       focus: new NumberField({ initial: 0, required: true }),
       damageParts: DamagePartsSchema(),
       tags: new SchemaField({
-        weapon: new BooleanField({}),
+        weapon: new BooleanField(),
         exhaust: new BooleanField({ initial: true }),
       }),
+      exhausted: new BooleanField(),
     };
   }
 
@@ -48,4 +55,31 @@ export default class SkillModel extends foundry.abstract.TypeDataModel {
    * }}
    * */
   tags = this.tags;
+  /** @type {boolean} */
+  exhausted = this.exhausted;
+
+  /** @returns {import("../../../_types").DamagePart[]} */
+  get damage() {
+    if (!this.tags.weapon) {
+      return this.damageParts;
+    }
+
+    /** @type {CelestusActor} */
+    const actor = this.parent?.parent;
+    if (!actor) {
+      console.warn("Attempting to get damage roll for item without actor.");
+      return [];
+    }
+
+    return actor.system.weaponDamage;
+  }
+
+  /**
+   * roll damage for skill
+   * @param {import("../../../_types").DamageRollOptions} options
+   * @returns {Promise<ChatMessage|undefined>}
+   */
+  rollDamage(options) {
+    return rollDamage(this.damage, options);
+  }
 }

@@ -5,6 +5,7 @@ const { renderTemplate } = foundry.applications.handlebars;
 
 /**
  * @import { Roll } from "@client/dice/_module.mjs";
+ * @import ChatMessage from "@client/documents/chat-message.mjs";
  */
 
 /**
@@ -19,6 +20,7 @@ function damageType(part) {
  *
  * @param {import("../../_types").DamagePart[]} damageParts
  * @param {import("../../_types").DamageRollOptions} options
+ * @returns {Promise<ChatMessage|undefined>}
  */
 export default async function rollDamage(damageParts, options) {
   /** @type {import("../../_types").DamageType[]} */

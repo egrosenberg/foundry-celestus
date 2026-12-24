@@ -3,7 +3,7 @@ import { DamagePartsSchema } from "../lib/damage-parts-schema.mjs";
 import BaseEquipmentModel from "./equipment.mjs";
 
 /**
- * @import { DamagePart } from "../../../../_types"
+ * @import { DamagePart, DamageRollOptions } from "../../../../_types"
  */
 
 const { NumberField, BooleanField, SchemaField } = foundry.data.fields;
@@ -75,9 +75,10 @@ export default class HeldItemModel extends BaseEquipmentModel {
   /**
    * Prompts and rolls dice for this weapon's damage (either primary or secondary)
    * @param {'primary'|'secondary'} mode type of damage to roll
+   * @param {DamageRollOptions} options
    * @returns
    */
-  async rollDamage(mode = "primary") {
+  async rollDamage(mode = "primary", options) {
     if (!this.isWeapon) {
       return console.warn("Cannot roll damage for a non-weapon item");
     }
@@ -86,6 +87,7 @@ export default class HeldItemModel extends BaseEquipmentModel {
       mode === "primary"
         ? this.damageParts.primary
         : this.damageParts.secondary,
+      options,
     );
   }
 }
